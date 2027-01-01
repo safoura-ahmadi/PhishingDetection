@@ -1,7 +1,7 @@
 
 import pandas as pd
 from sklearn.model_selection import train_test_split
-
+from sklearn.feature_extraction.text import TfidfVectorizer
 
 # ==========================================
 # 1. Load dataset
@@ -71,3 +71,19 @@ X_train, X_test, y_train, y_test = train_test_split(
 
 print("\nTraining data size:", len(X_train))
 print("Testing data size:", len(X_test))
+# ==========================================
+# 6. Convert email texts into numerical data
+# ==========================================
+
+vectorizer = TfidfVectorizer(
+    max_features=5000,
+    stop_words="english"
+)
+
+X_train_tfidf = vectorizer.fit_transform(X_train)
+X_test_tfidf = vectorizer.transform(X_test)
+
+print("\nTF-IDF conversion completed!")
+
+print("Training data shape:", X_train_tfidf.shape)
+print("Testing data shape:", X_test_tfidf.shape)
