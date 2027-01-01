@@ -1,9 +1,22 @@
 import pandas as pd
-import sklearn
-import numpy as np
 
-print("Pandas version:", pd.__version__)
-print("Scikit-learn version:", sklearn.__version__)
-print("NumPy version:", np.__version__)
+# Load dataset
+df = pd.read_csv("data/raw/Phishing_Email.csv")
 
-print("All libraries are working!")
+# Show dataset information
+print("Dataset loaded successfully!")
+
+print("\nDataset shape:")
+print(df.shape)
+
+print("\nColumn names:")
+print(df.columns.tolist())
+
+print("\nFirst 5 rows:")
+print(df.head())
+
+print("\nMissing values:")
+print(df.isnull().sum())
+
+print("\nEmail types:")
+print(df["Email Type"].value_counts())
