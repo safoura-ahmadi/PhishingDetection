@@ -2,7 +2,8 @@
 import pandas as pd
 from sklearn.model_selection import train_test_split
 from sklearn.feature_extraction.text import TfidfVectorizer
-
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import accuracy_score, classification_report
 # ==========================================
 # 1. Load dataset
 # ==========================================
@@ -87,3 +88,29 @@ print("\nTF-IDF conversion completed!")
 
 print("Training data shape:", X_train_tfidf.shape)
 print("Testing data shape:", X_test_tfidf.shape)
+
+# ==========================================
+# 7. Train machine learning model
+# ==========================================
+
+model = LogisticRegression(max_iter=1000)
+
+model.fit(X_train_tfidf, y_train)
+
+print("\nModel training completed successfully!")
+# ==========================================
+# 8. Evaluate machine learning model
+# ==========================================
+
+y_pred = model.predict(X_test_tfidf)
+
+accuracy = accuracy_score(y_test, y_pred)
+
+print("\nModel Accuracy:", accuracy)
+
+print("\nClassification Report:")
+print(classification_report(
+    y_test,
+    y_pred,
+    target_names=["Safe Email", "Phishing Email"]
+))
