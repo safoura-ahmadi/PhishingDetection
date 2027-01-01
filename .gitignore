@@ -13,3 +13,4 @@ venv/
 .env
 
 data/raw/*.csv
+data/cleaned_dataset.csv
